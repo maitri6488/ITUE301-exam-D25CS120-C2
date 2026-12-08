@@ -1,6 +1,6 @@
 # MediSlot Clinic Appointment Booking System
 
-ITUE301 Advanced Web Development Frameworks · Set B · D25DCS165 · Batch C
+ITUE301 Advanced Web Development Frameworks · Set B · D25CS120 · Batch C
 
 MediSlot lets patients book clinic or video visits, filter their appointments, and cancel visits that are still booked. Doctor accounts can advance the visit status and change doctor availability through the API.
 
@@ -86,9 +86,3 @@ The API saved the booking and finished its HTTP 201 response before the simulate
 - An in-process event travels only within the emitting instance and vanishes on crash or restart. Use a durable queue and idempotent workers that identify reminders by appointment number.
 - A read-before-write check alone can race across instances. The partial unique MongoDB index already arbitrates simultaneous inserts and frees cancelled slots. Keep the index and translate duplicate-slot errors into HTTP 409.
 - Shared storage, caching and messaging let any instance handle a request without relying on that instance's memory.
-
-## Report
-
-See [D25DCS165_SetB_Report.pdf](D25DCS165_SetB_Report.pdf) for the measured run, screenshots and evidence. Submit the PDF plus the public repository URL and final commit SHA in the faculty form.
-
-To reproduce the API evidence in Postman Desktop, import [the collection](MediSlot.postman_collection.json). Set patient and doctor credentials and a future date in local collection variables. Choose a free slot and run the requests in order. Repeat the toggle request to restore the test doctor’s availability.
