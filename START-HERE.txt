@@ -1,0 +1,33 @@
+MediSlot | Windows setup
+
+1. Right-click MediSlot.zip, choose Extract All, then open the MediSlot folder that contains frontend and backend. Open PowerShell in this folder (type powershell in File Explorer's address bar and press Enter).
+
+2. Install Node.js 22.12 or newer and MongoDB Community Server 8.x. Start the MongoDB Windows service. MongoDB Compass alone is a viewer. If using Atlas instead, create a database user, allow your laptop's IP address, and have your connection string ready. Reopen PowerShell after installing Node.js and check:
+   node --version
+   npm.cmd --version
+
+3. In the first PowerShell terminal, install backend dependencies and create your private configuration:
+   cd backend
+   npm.cmd ci
+   Copy-Item .env.example .env
+   node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
+   notepad .env
+
+4. Paste the randomly generated value after JWT_SECRET=. For local MongoDB leave MONGO_URI=mongodb://127.0.0.1:27017/medislot and PORT=4000. For Atlas use your own connection string instead. To create a doctor login, add SEED_DOCTOR_EMAIL and SEED_DOCTOR_PASSWORD as separate NAME=value lines with credentials you choose. Save and close Notepad.
+
+5. In the same terminal:
+   npm.cmd run seed
+   npm.cmd start
+   Keep this window open. Visit http://localhost:4000/api/v1/doctors to verify the API returns three doctors.
+
+6. Open a second PowerShell window in the extracted MediSlot folder:
+   cd frontend
+   npm.cmd ci
+   Copy-Item .env.example .env
+   npm.cmd run dev
+
+7. Open the Local URL printed by Vite (usually http://localhost:5173). Select New patient? Create an account. Register, choose a doctor and a time, and confirm a booking. Open My appointments to see it. For the Doctor Panel, sign out and use the doctor credentials you configured before seeding.
+
+8. To stop, press Ctrl+C in both terminals. Next time, start MongoDB, run npm.cmd start in backend, and npm.cmd run dev in frontend. Keep the .env files you created.
+
+Troubleshooting: If the API cannot connect to 127.0.0.1:27017, check that the MongoDB service is running. If you change the backend port, update VITE_API_URL in frontend/.env to match and restart Vite.
